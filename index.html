@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14100d">
+<title>Wallet Stamp Card — Interactive Demo</title>
+<meta name="description" content="Interactive concept demo of an Apple / Google Wallet loyalty stamp card for food trucks and kebab shops in Gdańsk.">
+<link rel="preload" as="image" href="assets/img/brisket-hero.webp" type="image/webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e08a2e'/%3E%3Cpath d='M32 12l5.6 12.2 13.4 1.5-10 9.1 2.8 13.2L32 41.3 20.2 48l2.8-13.2-10-9.1 13.4-1.5z' fill='%2314100d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-mode="brisket">
+<a class="skip" href="#main" data-i18n="skip">Skip to demo</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brandline">
+      <span class="dot" aria-hidden="true"></span>
+      <span class="demo-label" data-i18n="demoLabel">Interactive concept demo</span>
+    </div>
+    <div class="controls">
+      <div class="seg mode-seg" role="tablist" aria-label="Demo mode" id="modeSeg">
+        <span class="seg-thumb" aria-hidden="true"></span>
+        <button role="tab" id="tab-brisket" aria-selected="true" aria-controls="main" data-mode="brisket">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c2-4 6-7 11-7 3 0 6 1 7 3-2 1-3 2-4 4H3zm1 3h16"/></svg>
+          <span data-i18n="modeBrisket">Brisket Truck</span>
+        </button>
+        <button role="tab" id="tab-kebab" aria-selected="false" aria-controls="main" data-mode="kebab" tabindex="-1">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18c0-7 4-12 8-12s8 5 8 12z"/><path d="M8 12h.01M12 10h.01M16 12h.01M10 15h.01M14 15h.01"/></svg>
+          <span data-i18n="modeKebab">Kebab Shop</span>
+        </button>
+      </div>
+      <div class="seg lang-seg" role="group" aria-label="Language">
+        <button data-lang="en" aria-pressed="true">EN</button>
+        <button data-lang="pl" aria-pressed="false">PL</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="layout">
+  <!-- Pitch / info column -->
+  <section class="pitch" aria-labelledby="pitchTitle">
+    <p class="eyebrow" id="pitchEyebrow"></p>
+    <h1 id="pitchTitle"></h1>
+    <p class="lede" id="pitchLede"></p>
+    <ul class="features" id="features"></ul>
+
+    <div class="panel truck-only" id="truckPanel">
+      <div class="panel-head">
+        <span class="live-dot" aria-hidden="true"></span>
+        <h2 data-i18n="whereTitle">Where's the truck parked today?</h2>
+      </div>
+      <p class="panel-sub" data-i18n="whereSub">Tap a spot — the pass and the lock-screen alert update instantly.</p>
+      <div class="spots" id="spots" role="radiogroup" aria-label="Demo parking spots"></div>
+      <div class="spot-detail">
+        <div>
+          <strong id="spotName"></strong>
+          <span id="spotAddr"></span>
+          <span class="hours"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="spotHours"></span> <em data-i18n="demoHours">demo hours</em></span>
+        </div>
+        <a class="btn btn-ghost" id="mapsLink" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <span data-i18n="openMaps">Open in Maps</span>
+        </a>
+      </div>
+      <button class="btn btn-primary btn-block" id="pushBtn" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>
+        <span data-i18n="previewPush">Preview Lock-Screen Push</span>
+      </button>
+    </div>
+
+    <div class="panel kebab-only" id="walkPanel">
+      <div class="panel-head">
+        <span class="live-dot" aria-hidden="true"></span>
+        <h2 data-i18n="walkTitle">Walk-by alerts for regulars</h2>
+      </div>
+      <p class="panel-sub" data-i18n="walkSub">When a regular with the card in their Wallet walks near the shop, the pass can pop up on their lock screen — a gentle nudge, no app needed.</p>
+      <button class="btn btn-primary btn-block" id="walkBtn" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>
+        <span data-i18n="previewWalk">Preview Walk-By Alert</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Phone / pass column -->
+  <section class="stage" aria-label="Wallet pass preview">
+    <div class="phone" id="phone">
+      <div class="phone-notch" aria-hidden="true"></div>
+      <div class="wallet-top">
+        <span class="wallet-back" aria-hidden="true">‹</span>
+        <span data-i18n="walletTitle">Wallet</span>
+        <span class="wallet-more" aria-hidden="true">•••</span>
+      </div>
+
+      <article class="pass" id="pass" aria-labelledby="passName">
+        <header class="pass-head">
+          <div class="pass-logo">
+            <span class="logo-mark" id="logoMark" aria-hidden="true"></span>
+            <div>
+              <strong id="passName"></strong>
+              <small id="passTag"></small>
+            </div>
+          </div>
+          <div class="pass-count" aria-live="polite">
+            <small data-i18n="stampsLabel">STAMPS</small>
+            <strong><span id="countNow">3</span><span class="slash">/</span><span id="countMax">8</span></strong>
+          </div>
+        </header>
+
+        <div class="pass-hero">
+          <img id="heroBrisket" src="assets/img/brisket-hero.webp" width="1024" height="576" alt="Smoky sliced brisket sandwich on butcher paper in front of a food truck">
+          <img id="heroKebab" src="assets/img/kebab-hero.webp" width="1024" height="576" alt="Artisan kebab in warm pita with grilled vegetables and garlic sauce" loading="lazy">
+          <span class="hero-badge" id="heroBadge"></span>
+        </div>
+
+        <div class="pass-body" id="passBody">
+          <div class="stamps" id="stamps" role="img" aria-label="Stamp progress"></div>
+          <p class="progress-copy" id="progressCopy" aria-live="polite"></p>
+
+          <div class="reward" id="reward" hidden>
+            <div class="reward-burst" aria-hidden="true"></div>
+            <p class="reward-kicker" data-i18n="rewardUnlocked">🎉 Reward unlocked</p>
+            <h3 id="rewardName"></h3>
+            <p class="code-label" data-i18n="oneTimeCode">One-time redemption code · show staff</p>
+            <div class="code" id="redeemCode" aria-live="polite"></div>
+            <p class="code-note" data-i18n="codeNote">Staff enter it once — it's void after redemption.</p>
+            <button class="btn btn-reward" id="redeemBtn" type="button" data-i18n="redeem">Redeem Reward</button>
+          </div>
+        </div>
+
+        <footer class="pass-foot">
+          <div class="qr" id="qr" aria-label="Unique pass code (demo)" role="img"></div>
+          <div class="pass-meta">
+            <small data-i18n="member">MEMBER</small>
+            <strong id="memberId"></strong>
+            <small data-i18n="passId">PASS ID</small>
+            <strong id="passId"></strong>
+          </div>
+        </footer>
+        <div class="pass-demo-strip" data-i18n="demoStrip">DEMO CONCEPT · not a real business</div>
+      </article>
+
+      <div class="below">
+        <button class="btn btn-staff btn-block" id="staffBtn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+          <span data-i18n="staffBtn">Staff Stamp (No-Cheat Mode)</span>
+        </button>
+        <div class="below-row">
+          <button class="btn btn-ghost" id="inviteBtn" type="button" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M19 8v6M16 11h6"/></svg>
+            <span data-i18n="invite">Invite a friend</span>
+          </button>
+          <a class="btn btn-ghost" id="googleBtn" href="https://www.google.com/maps/search/?api=1&amp;query=Gda%C5%84sk" target="_blank" rel="noopener">
+            <svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.9h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.4z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14a6 6 0 0 1 0-3.9V7.5H3.1a10 10 0 0 0 0 9z"/><path fill="#EA4335" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9A9.7 9.7 0 0 0 12 2a10 10 0 0 0-8.9 5.5l3.3 2.6C7.2 7.7 9.4 5.9 12 5.9z"/></svg>
+            <span data-i18n="rateGoogle">Rate us on Google</span>
+          </a>
+        </div>
+        <p class="fine" data-i18n="fine">Concept demo with fictional brands. Buttons simulate the real Wallet experience.</p>
+      </div>
+
+      <!-- iOS-style lock screen notification -->
+      <div class="lockscreen" id="lockscreen" hidden aria-live="assertive">
+        <div class="ls-time" aria-hidden="true"><span id="lsDate"></span><strong id="lsClock">12:04</strong></div>
+        <div class="notif" id="notif" role="status">
+          <span class="notif-icon" id="notifIcon" aria-hidden="true"></span>
+          <div class="notif-txt">
+            <div class="notif-top"><strong id="notifApp"></strong><span data-i18n="now">now</span></div>
+            <p id="notifMsg"></p>
+          </div>
+        </div>
+        <button class="ls-close" id="lsClose" type="button" aria-label="Dismiss notification">×</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <p data-i18n="footer">Interactive concept demo · fictional brands “Dym &amp; Brisket” and “Ulica Kebab” · built for pitching Wallet loyalty cards to Gdańsk food businesses.</p>
+</footer>
+
+<!-- Sheets -->
+<div class="scrim" id="scrim" hidden></div>
+
+<div class="sheet" id="inviteSheet" role="dialog" aria-modal="true" aria-labelledby="inviteTitle" hidden>
+  <div class="grab" aria-hidden="true"></div>
+  <button class="sheet-close" type="button" data-close aria-label="Close">×</button>
+  <h2 id="inviteTitle" data-i18n="inviteTitle">Invite a friend</h2>
+  <p class="sheet-sub" data-i18n="inviteSub">Share your code. When a friend adds the card and makes their first visit, you both get a bonus stamp.</p>
+  <div class="ref-card">
+    <small data-i18n="yourCode">YOUR REFERRAL CODE (DEMO)</small>
+    <div class="ref-row">
+      <strong id="refCode"></strong>
+      <button class="btn btn-small" id="copyBtn" type="button" data-i18n="copy">Copy</button>
+    </div>
+    <div class="ref-link" id="refLink"></div>
+  </div>
+  <div class="bonus">
+    <div class="bonus-stamp" id="bonusStamp" aria-hidden="true">+1</div>
+    <div>
+      <strong data-i18n="bonusTitle">Bonus stamp preview</strong>
+      <p id="bonusText"></p>
+    </div>
+  </div>
+  <button class="btn btn-primary btn-block" id="simulateRef" type="button" data-i18n="simulateRef">Simulate: friend joined → +1 bonus stamp</button>
+  <p class="fine" id="copyStatus" role="status"></p>
+</div>
+
+<div class="sheet" id="staffSheet" role="dialog" aria-modal="true" aria-labelledby="staffTitle" hidden>
+  <div class="grab" aria-hidden="true"></div>
+  <button class="sheet-close" type="button" data-close aria-label="Close">×</button>
+  <h2 id="staffTitle" data-i18n="staffTitle">Staff Stamp · No-Cheat Mode</h2>
+  <p class="cheat-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 9v4M12 16h.01"/></svg><span data-i18n="cheatNote">A static QR on the counter gets photographed and shared — customers farm free stamps from home. Here only staff can add a stamp.</span></p>
+
+  <div class="seg staff-seg" role="tablist" aria-label="Staff method">
+    <span class="seg-thumb" aria-hidden="true"></span>
+    <button role="tab" id="stab-scan" aria-selected="true" data-staff="scan" data-i18n="scanTab">Scan customer's pass</button>
+    <button role="tab" id="stab-pin" aria-selected="false" data-staff="pin" tabindex="-1" data-i18n="pinTab">Staff PIN</button>
+  </div>
+
+  <div id="scanPane" class="staff-pane">
+    <div class="scanner" id="scanner">
+      <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+      <div class="scan-qr" id="scanQr" aria-hidden="true"></div>
+      <div class="scan-line" aria-hidden="true"></div>
+      <div class="scan-ok" id="scanOk" aria-hidden="true">✓</div>
+    </div>
+    <p class="sheet-sub center" data-i18n="scanSub">Staff point their phone at the unique, per-customer pass in the customer's Wallet. ~2 seconds.</p>
+    <button class="btn btn-primary btn-block" id="scanBtn" type="button" data-i18n="scanBtn">Simulate staff scan → +1 stamp</button>
+  </div>
+
+  <div id="pinPane" class="staff-pane" hidden>
+    <p class="sheet-sub center"><span data-i18n="pinSub">Hand the phone to staff — they enter the 4-digit staff PIN.</span> <span class="pin-hint" data-i18n="demoPin">Demo PIN: 1234</span></p>
+    <div class="pin-dots" id="pinDots" aria-live="polite"><i></i><i></i><i></i><i></i></div>
+    <p class="pin-err" id="pinErr" role="alert"></p>
+    <div class="keypad" id="keypad"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
